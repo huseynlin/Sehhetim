@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.sehhetim.app",
       "adaptiveIcon": {
         "backgroundColor": "#E7F6EC",
         "foregroundImage": "./assets/android-icon-foreground.png",
