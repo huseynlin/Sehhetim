@@ -187,8 +187,8 @@ If You distribute Covered Software in Executable Form then:
 You may create and distribute a Larger Work under terms of Your choice,
 provided that You also comply with the requirements of this License for
 the Covered Software. If the Larger Work is a combination of Covered
-Software with a work governed by one or more Secondary Licenses, and the
-Covered Software is not Incompatible With Secondary Licenses, this
+Software with a work governed by one or more Secondary Licenses, and
+the Covered Software is not Incompatible With Secondary Licenses, this
 License permits You to additionally distribute such Covered Software
 under the terms of such Secondary License(s), so that the recipient of
 the Larger Work may, at their option, further distribute the Covered
@@ -273,7 +273,8 @@ prior to termination shall survive termination.
 *  (not any Contributor) assume the cost of any necessary servicing,   *
 *  repair, or correction. This disclaimer of warranty constitutes an   *
 *  essential part of this License. No use of any Covered Software is   *
-*  authorized under this License except under this disclaimer.         *
+*  authorized under this License except under this License and this    *
+*  disclaimer.                                                         *
 *                                                                      *
 ************************************************************************
 
@@ -343,21 +344,22 @@ If you create software not governed by this License, and you want to
 create a new license for such software, you may create and use a
 modified version of this License if you rename the license and remove
 any references to the name of the license steward (except to note that
-such modified license differs from this License).
+such modified version differs from this License).
 
 10.4. Distributing Source Code Form that is Incompatible With Secondary
 Licenses
 
-If You choose to distribute Source Code Form that is Incompatible With
-Secondary Licenses under the terms of this version of the License, the
-notice described in Exhibit B of this License must be attached.
+If You choose to distribute Covered Software under the terms of this
+License, and you want to make the Covered Software Incompatible With
+Secondary Licenses, You must attach the notice described in Exhibit B
+to the Covered Software.
 
 Exhibit A - Source Code Form License Notice
 -------------------------------------------
 
   This Source Code Form is subject to the terms of the Mozilla Public
   License, v. 2.0. If a copy of the MPL was not distributed with this
-  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 If it is not possible or desirable to put the notice in a particular
 file, then You may include the notice in a location (such as a LICENSE
