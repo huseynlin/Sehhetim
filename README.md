@@ -13,8 +13,19 @@
 
 ---
 
+## Yükləmə (Android)
+
+Əksər müasir Android telefonlar üçün aşağıdakı düyməyə toxunaraq birbaşa quraşdırma faylını yükləyə bilərsiniz:
+
+[![Android APK Yüklə - ARM64](https://img.shields.io/badge/Android_APK_Y%C3%BCkl%C9%99-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/<ISTIFADECI_ADI>/sehhetim/releases/latest/download/sehhetim-arm64-v8a.apk)
+
+Digər cihazlar üçün: [Universal APK](https://github.com/<ISTIFADECI_ADI>/sehhetim/releases/latest/download/sehhetim-universal.apk) · [Bütün versiyalar (32-bit, x86, ZIP)](https://github.com/<ISTIFADECI_ADI>/sehhetim/releases/latest)
+
+---
+
 ## Mündəricat
 
+- [Yükləmə (Android)](#yükləmə-android)
 - [Əsas İmkanlar](#əsas-imkanlar)
 - [Qiymətləndirmə Sistemi](#qiymətləndirmə-sistemi)
 - [Texnologiyalar](#texnologiyalar)
@@ -23,6 +34,7 @@
 - [AI İnteqrasiyası (İstəyə bağlı)](#ai-inteqrasiyası-istəyə-bağlı)
 - [Gələcək Planlar](#gələcək-planlar)
 - [Töhfə Vermək](#töhfə-vermək)
+- [Müəlliflər](#müəlliflər)
 - [Məsuliyyətdən İmtina](#məsuliyyətdən-imtina)
 - [Lisenziya](#lisenziya)
 
@@ -102,7 +114,7 @@ sehhetim/
 ## Quraşdırma və İşə Salma
 
 ### Tələblər
-- [Node.js](https://nodejs.org/) (LTS tövsiyə olunur)
+- [Node.js](https://nodejs.org/) (v22 və ya daha yuxarı)
 - Telefon üçün [Expo Go](https://expo.dev/go) tətbiqi (Android / iOS)
 
 ### Addımlar
@@ -162,6 +174,15 @@ Töhfələrə açığıq. Kodda təkmilləşdirmə və ya E-qatqı bazasında d�
 
 ---
 
+## Müəlliflər
+
+- **Nicat Ələkbərov** — [@alakbarov-nijat](https://github.com/alakbarov-nijat)
+- **Ülvi Əkbərli** — [@Ulvii50](https://github.com/Ulvii50)
+- **Mahir Xasıyev** — [@Khasiyev28](https://github.com/Khasiyev28)
+- **Nuralı Hüseyinli** — [@huseynlin](https://github.com/huseynlin)
+
+---
+
 ## Məsuliyyətdən İmtina
 
 Bu tətbiq yalnız məlumatlandırma məqsədi daşıyır və **həkim, dietoloq və ya tibbi məsləhəti əvəz etmir**. Ciddi qida allergiyaları və ya tibbi pəhrizlər zamanı məhsulun orijinal qablaşdırma etiketini mütləq şəxsən yoxlayın.
@@ -173,10 +194,3 @@ Bu tətbiq yalnız məlumatlandırma məqsədi daşıyır və **həkim, dietoloq
 Bu layihə **Mozilla Public License 2.0 (MPL-2.0)** lisenziyası ilə yayımlanır. Ətraflı məlumat üçün [`LICENSE`](./LICENSE) faylına baxın.
 
 > **Qısa izah:** Kodu istifadə edə, dəyişdirə və yaya bilərsiniz; lakin bu layihəyə aid mövcud fayllarda etdiyiniz bütün dəyişikliklər **MPL-2.0** lisenziyası altında açıq mənbə kimi paylaşılmalıdır.
-
->## Müəlliflər
-
-- **Nicat Ələkbərov** — [@alakbarov-nijat](https://github.com/alakbarov-nijat)
-- **Ülvi Əkbərli** — [@Ulvii50](https://github.com/Ulvii50)
-- **Mahir Xasıyev** — [@Khasiyev28](https://github.com/Khasiyev28)
-- **Nuralı Hüseyinli** — [@huseynlin](https://github.com/huseynlin)
