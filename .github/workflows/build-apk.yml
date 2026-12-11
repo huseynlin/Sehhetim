@@ -1,0 +1,57 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodu yüklə
+        uses: actions/checkout@v4
+
+      - name: Node.js quraşdır
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Java 17 quraşdır
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK quraşdır
+        uses: android-actions/setup-android@v3
+
+      - name: Asılılıqları quraşdır
+        run: npm ci
+
+      - name: Android layihəsini yarat (Prebuild)
+        run: npx expo prebuild --platform android --non-interactive
+
+      - name: APK qur (Gradle Release)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: APK faylını yüklə (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sehhetim-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - name: GitHub Release yarat (v* teqlərində)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: android/app/build/outputs/apk/release/app-release.apk
