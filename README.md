@@ -17,9 +17,9 @@
 
 Əksər müasir Android telefonlar üçün aşağıdakı düyməyə toxunaraq birbaşa quraşdırma faylını yükləyə bilərsiniz:
 
-[![Android APK Yüklə - ARM64](https://img.shields.io/badge/Android_APK_Y%C3%BCkl%C9%99-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/<ISTIFADECI_ADI>/sehhetim/releases/latest/download/sehhetim-arm64-v8a.apk)
+[![Android APK Yüklə - ARM64](https://img.shields.io/badge/Android_APK_Y%C3%BCkl%C9%99-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/huseynlin/Sehhetim/releases/latest/download/sehhetim-arm64-v8a.apk)
 
-Digər cihazlar üçün: [Universal APK](https://github.com/<ISTIFADECI_ADI>/sehhetim/releases/latest/download/sehhetim-universal.apk) · [Bütün versiyalar (32-bit, x86, ZIP)](https://github.com/<ISTIFADECI_ADI>/sehhetim/releases/latest)
+Digər cihazlar üçün: [Universal APK](https://github.com/huseynlin/Sehhetim/releases/latest/download/sehhetim-universal.apk) · [Bütün versiyalar (32-bit, x86, ZIP)](https://github.com/huseynlin/Sehhetim/releases/latest)
 
 ---
 
