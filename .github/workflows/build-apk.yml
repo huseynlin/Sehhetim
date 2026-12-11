@@ -17,10 +17,10 @@ jobs:
       - name: Kodu yüklə
         uses: actions/checkout@v4
 
-      - name: Node.js quraşdır
+      - name: Node.js 22 quraşdır
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Java 17 quraşdır
@@ -29,29 +29,71 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK quraşdır
-        uses: android-actions/setup-android@v3
-
       - name: Asılılıqları quraşdır
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Android layihəsini yarat (Prebuild)
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: APK qur (Gradle Release)
+      - name: CPU arxitekturalarını və yaddaşı tənzimlə
+        run: |
+          node -e '
+            const fs = require("fs");
+
+            let gp = fs.readFileSync("android/gradle.properties", "utf8");
+            if (gp.includes("reactNativeArchitectures=")) {
+              gp = gp.replace(/reactNativeArchitectures=.*/, "reactNativeArchitectures=armeabi-v7a,arm64-v8a,x86,x86_64");
+            } else {
+              gp += "\nreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86,x86_64\n";
+            }
+            if (gp.includes("org.gradle.jvmargs=")) {
+              gp = gp.replace(/org\.gradle\.jvmargs=.*/, "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m");
+            } else {
+              gp += "\norg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m\n";
+            }
+            fs.writeFileSync("android/gradle.properties", gp);
+
+            let bg = fs.readFileSync("android/app/build.gradle", "utf8");
+            if (bg.includes("enableSeparateBuildPerCPUArchitecture")) {
+              bg = bg.replace(/def enableSeparateBuildPerCPUArchitecture\s*=\s*false/, "def enableSeparateBuildPerCPUArchitecture = true");
+              bg = bg.replace(/universalApk\s+false/, "universalApk true");
+            } else if (!bg.includes("splits {")) {
+              bg += `\nandroid {\n  splits {\n    abi {\n      reset()\n      enable true\n      universalApk true\n      include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"\n    }\n  }\n}\n`;
+            }
+            fs.writeFileSync("android/app/build.gradle", bg);
+          '
+
+      - name: APK-ları qur (Gradle Release)
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
 
-      - name: APK faylını yüklə (Artifact)
+      - name: APK və ZIP fayllarını hazırla
+        run: |
+          mkdir -p release-files
+          for f in android/app/build/outputs/apk/release/*.apk; do
+            name=$(basename "$f" | sed 's/^app-/sehhetim-/; s/-release\.apk$/.apk/')
+            cp "$f" "release-files/$name"
+          done
+          zip -j release-files/sehhetim-all-apks.zip release-files/*.apk
+
+      - name: Faylları yüklə (Artifact)
         uses: actions/upload-artifact@v4
         with:
-          name: sehhetim-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: sehhetim-builds
+          path: release-files/
 
-      - name: GitHub Release yarat (v* teqlərində)
+      - name: GitHub Release yarat (Versiya teqləri üçün)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/release/app-release.apk
+          files: release-files/*
+
+      - name: GitHub Release yenilə (Main budağı üçün)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Səhhətim (Son versiya)
+          files: release-files/*
